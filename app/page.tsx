@@ -1,6 +1,32 @@
+"use client"
+
+import { useState } from "react"
+
+type Theme = "purple" | "white" | "dark"
+
 export default function Home() {
+  const [theme, setTheme] = useState<Theme>("purple")
+
+  const themes: { id: Theme; label: string }[] = [
+    { id: "purple", label: "パープル" },
+    { id: "white", label: "ホワイト" },
+    { id: "dark", label: "ダーク" },
+  ]
+
   return (
-    <div className="container">
+    <div className={`container theme-${theme}`}>
+      <div className="theme-switcher">
+        {themes.map((t) => (
+          <button
+            key={t.id}
+            className={`theme-button ${theme === t.id ? "active" : ""}`}
+            onClick={() => setTheme(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
       <main className="main">
         <h1 className="title">CLI AI Test</h1>
         <p className="subtitle">Next.js & Vercel で構築されたシンプルなHP</p>

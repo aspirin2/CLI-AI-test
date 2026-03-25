@@ -13,7 +13,6 @@ body {
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
     Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
 }
 
@@ -33,7 +32,6 @@ a {
 
 .main {
   text-align: center;
-  color: white;
 }
 
 .title {
@@ -106,6 +104,120 @@ a {
   font-size: 0.9rem;
 }
 
+/* Theme Switcher */
+.theme-switcher {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+.theme-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.theme-button:hover {
+  transform: scale(1.05);
+}
+
+.theme-button.active {
+  background: white;
+  color: #667eea;
+}
+
+/* Purple Theme (Default) */
+.theme-purple {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.theme-purple .main {
+  color: white;
+}
+
+.theme-purple .card {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-purple .cta-button {
+  background: white;
+  color: #667eea;
+}
+
+/* White Theme */
+.theme-white {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.theme-white .main {
+  color: #333;
+}
+
+.theme-white .title {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-white .card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.theme-white .cta-button {
+  background: #667eea;
+  color: white;
+}
+
+.theme-white .theme-button {
+  background: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.theme-white .theme-button.active {
+  background: #667eea;
+  color: white;
+}
+
+/* Dark Theme */
+.theme-dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.theme-dark .main {
+  color: #e0e0e0;
+}
+
+.theme-dark .card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark .cta-button {
+  background: #667eea;
+  color: white;
+}
+
+.theme-dark .theme-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+.theme-dark .theme-button.active {
+  background: #667eea;
+  color: white;
+}
+
 @media (max-width: 600px) {
   .title {
     font-size: 2.5rem;
@@ -113,5 +225,15 @@ a {
 
   .subtitle {
     font-size: 1.2rem;
+  }
+
+  .theme-switcher {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .theme-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
   }
 }
