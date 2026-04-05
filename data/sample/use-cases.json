@@ -1,0 +1,59 @@
+{
+  "useCases": [
+    {
+      "id": "competitor_comparison",
+      "sources": [
+        {
+          "ref": "mock://competitors/alpha-pricing-2026-03",
+          "summary": "AlphaCloudは標準プランを月額9,800円、SLA付き上位プランを月額19,800円で提示。",
+          "confidence": 0.92
+        },
+        {
+          "ref": "mock://competitors/beta-case-study-2026-q1",
+          "summary": "BetaOpsは導入3カ月でチケット一次解決率を31%改善した実績を公開。",
+          "confidence": 0.88
+        },
+        {
+          "ref": "mock://competitors/gamma-security-brief",
+          "summary": "GammaSuiteは監査証跡の自動化を訴求し、金融業の採用事例を複数掲載。",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "meeting_minutes",
+      "sources": [
+        {
+          "ref": "mock://minutes/product-sync-2026-03-18",
+          "summary": "優先課題はオンボーディング離脱率の改善で、次スプリントで計測指標を統一する合意。",
+          "confidence": 0.9
+        },
+        {
+          "ref": "mock://minutes/sales-handshake-2026-03-19",
+          "summary": "営業側は提案テンプレの更新期限を4月5日とし、責任者を明確化するよう要請。",
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "id": "incident_report",
+      "sources": [
+        {
+          "ref": "mock://incident/logs/api-502-2026-03-22",
+          "summary": "09:12〜09:26 JSTでAPI Gatewayの502が断続発生、最大エラー率12.4%。",
+          "confidence": 0.94
+        },
+        {
+          "ref": "mock://incident/ops-timeline-2026-03-22",
+          "summary": "09:18にロールバック開始、09:24に正常化確認、09:31に暫定対策を適用。",
+          "confidence": 0.91
+        },
+        {
+          "ref": "mock://incident/root-cause-hypothesis-v1",
+          "summary": "デプロイ時の接続プール上限設定ミスが主要因候補。追加検証が未完了。",
+          "confidence": 0.76
+        }
+      ]
+    }
+  ]
+}

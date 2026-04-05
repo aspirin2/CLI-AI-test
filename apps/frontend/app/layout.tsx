@@ -1,16 +1,17 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata } from "next"
+
+import "./globals.css"
 
 export const metadata: Metadata = {
-  title: 'CLI AI Test',
-  description: 'A simple homepage built with Next.js',
+  title: "Shogun Multi-Agent Console",
+  description: "Character based multi-agent orchestration frontend shell",
 }
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode
-}) {
+}>) {
   return (
     <html lang="ja">
       <body>{children}</body>

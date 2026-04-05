@@ -1,0 +1,18 @@
+{
+  "recommendedRunOrder": [
+    "[Seed] 競合比較から提案骨子作成",
+    "[Seed] 議事録から論点整理とタスク化",
+    "[Seed] 障害一次報告"
+  ],
+  "focusPanels": [
+    "会話タイムライン",
+    "実行インスペクタ",
+    "Evidence 一覧",
+    "承認操作"
+  ],
+  "notes": [
+    "競合比較Runは waiting_approval で止まるため Human Gate の撮影に適している。",
+    "議事録Runは critic 差し戻しのイベントを含み、再計画導線の確認に使える。",
+    "障害Runは run status=running のため、進行中UIのキャプチャに使える。"
+  ]
+}

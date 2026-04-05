@@ -1,0 +1,306 @@
+{
+  "runs": [
+    {
+      "id": "competitor_comparison",
+      "title": "[Seed] 競合比較から提案骨子作成",
+      "userPrompt": "SaaS競合3社を比較し、提案骨子を作ってください。",
+      "normalizedIntent": "競合比較 + 提案骨子",
+      "status": "waiting_approval",
+      "currentStage": "human_gate",
+      "tasks": [
+        {
+          "assignedAgentId": "fukuro",
+          "status": "completed",
+          "goal": "競合3社の比較表を出典付きで作成",
+          "constraints": ["出典必須", "憶測禁止"],
+          "doneDefinition": ["最低3社", "価格と強みを明記", "不明点はunknownで記述"]
+        },
+        {
+          "assignedAgentId": "shiori",
+          "status": "completed",
+          "goal": "比較表の根拠強度を評価",
+          "constraints": ["sourceRef必須", "confidenceScoreを付与"],
+          "doneDefinition": ["全主張にsourceRefを紐付け", "0.0-1.0で信頼度記載"]
+        },
+        {
+          "assignedAgentId": "tsumugi",
+          "status": "completed",
+          "goal": "提案骨子ドラフト作成",
+          "constraints": ["根拠のない断定禁止"],
+          "doneDefinition": ["提案章立てを3章以上", "引用元を末尾に列挙"]
+        },
+        {
+          "assignedAgentId": "kusabi",
+          "status": "waiting_approval",
+          "goal": "断定表現とリスク検査",
+          "constraints": ["重大リスク検知時は承認待ちに移行"],
+          "doneDefinition": ["誇張表現の有無を判定", "要承認コメントを付与"]
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "comparison_matrix",
+          "title": "競合比較マトリクス",
+          "content": "AlphaCloud/BetaOps/GammaSuiteを価格・導入速度・監査対応で比較。",
+          "metadata": { "version": 1, "owner": "fukuro" },
+          "createdByAgentId": "fukuro"
+        },
+        {
+          "type": "proposal_outline",
+          "title": "提案骨子ドラフト v1",
+          "content": "1) 現状課題 2) 競合比較 3) 推奨アーキテクチャ 4) 導入ロードマップ",
+          "metadata": { "version": 1, "owner": "tsumugi" },
+          "createdByAgentId": "tsumugi",
+          "isFinal": true
+        }
+      ],
+      "messages": [
+        {
+          "agentId": "fukuro",
+          "visibleText": "競合3社の価格と導入実績を取得。未公開項目はunknownで保持。",
+          "internalEnvelope": {
+            "intent": "collect_competitor_facts",
+            "goal": "競合3社の比較",
+            "doneDefinition": ["3社以上", "出典付き"],
+            "requiresHumanApproval": false
+          }
+        },
+        {
+          "agentId": "shiori",
+          "visibleText": "根拠の薄い箇所を注記し、信頼度を付与しました。",
+          "internalEnvelope": {
+            "intent": "validate_evidence",
+            "goal": "根拠強度評価",
+            "doneDefinition": ["sourceRef紐付け", "confidenceScore記録"],
+            "requiresHumanApproval": false
+          }
+        },
+        {
+          "agentId": "kusabi",
+          "visibleText": "価格優位の断定が強すぎる。承認前に表現緩和を推奨。",
+          "internalEnvelope": {
+            "intent": "critic_review",
+            "goal": "断定過剰の排除",
+            "doneDefinition": ["重大リスク指摘", "Human Gate移行"],
+            "requiresHumanApproval": true
+          }
+        }
+      ],
+      "events": [
+        {
+          "eventType": "run.started",
+          "payload": { "stage": "planning", "actor": "tsuzuri" }
+        },
+        {
+          "eventType": "task.completed",
+          "payload": { "agentId": "fukuro", "taskGoal": "競合3社の比較表を出典付きで作成" }
+        },
+        {
+          "eventType": "run.waiting_approval",
+          "payload": { "reason": "critic_requires_human_gate" }
+        }
+      ],
+      "approvals": [
+        {
+          "stage": "human_gate",
+          "status": "requested",
+          "comment": "価格優位の断定表現を緩和する条件付き承認を推奨。",
+          "decidedBy": "system"
+        }
+      ],
+      "evidence": [
+        {
+          "sourceType": "analysis_note",
+          "sourceRef": "artifact://proposal-outline-v1",
+          "quoteOrSummary": "提案骨子は競合比較表を参照して作成。",
+          "confidenceScore": 0.87
+        }
+      ]
+    },
+    {
+      "id": "meeting_minutes",
+      "title": "[Seed] 議事録から論点整理とタスク化",
+      "userPrompt": "先週の議事録から論点整理と次アクションを作って。",
+      "normalizedIntent": "議事録整理 + タスク化",
+      "status": "paused",
+      "currentStage": "critic_feedback_loop",
+      "tasks": [
+        {
+          "assignedAgentId": "akari",
+          "status": "completed",
+          "goal": "依頼意図と成果物期待値を整理",
+          "constraints": ["要件確定を勝手にしない"],
+          "doneDefinition": ["目的/制約/納期を抽出", "不明点を列挙"]
+        },
+        {
+          "assignedAgentId": "tsuzuri",
+          "status": "completed",
+          "goal": "論点をタスクへ分解",
+          "constraints": ["完了条件を必ず定義"],
+          "doneDefinition": ["タスク3件以上", "担当と期限を付与"]
+        },
+        {
+          "assignedAgentId": "tsumugi",
+          "status": "completed",
+          "goal": "論点整理ドラフトを作成",
+          "constraints": ["議事録にない事実は書かない"],
+          "doneDefinition": ["論点をカテゴリ化", "TODO一覧化"]
+        },
+        {
+          "assignedAgentId": "kusabi",
+          "status": "blocked",
+          "goal": "曖昧指示の差し戻しレビュー",
+          "constraints": ["改善案を添える"],
+          "doneDefinition": ["差し戻し理由明記", "再実行条件提示"]
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "minutes_summary",
+          "title": "論点整理ドラフト",
+          "content": "主要論点: オンボーディング離脱率、営業資料更新、QA体制見直し。",
+          "metadata": { "version": 2, "owner": "tsumugi" },
+          "createdByAgentId": "tsumugi",
+          "isFinal": true
+        }
+      ],
+      "messages": [
+        {
+          "agentId": "akari",
+          "visibleText": "依頼の温度感は『次スプリントに即利用』。優先度は高です。",
+          "internalEnvelope": {
+            "intent": "intake_alignment",
+            "goal": "意図整理",
+            "doneDefinition": ["制約抽出", "期待成果物定義"],
+            "requiresHumanApproval": false
+          }
+        },
+        {
+          "agentId": "kusabi",
+          "visibleText": "担当未確定のアクションが残っている。期限と責任者を再設定せよ。",
+          "internalEnvelope": {
+            "intent": "critic_reject",
+            "goal": "曖昧指示の排除",
+            "doneDefinition": ["差し戻し理由", "再計画条件"],
+            "requiresHumanApproval": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "eventType": "run.started",
+          "payload": { "stage": "intake", "actor": "akari" }
+        },
+        {
+          "eventType": "run.rejected",
+          "payload": { "reason": "missing_task_owner_and_due_date" }
+        }
+      ],
+      "approvals": [],
+      "evidence": [
+        {
+          "sourceType": "minutes_note",
+          "sourceRef": "mock://minutes/product-sync-2026-03-18",
+          "quoteOrSummary": "優先課題はオンボーディング離脱率改善。",
+          "confidenceScore": 0.9
+        }
+      ]
+    },
+    {
+      "id": "incident_report",
+      "title": "[Seed] 障害一次報告",
+      "userPrompt": "今朝の障害を一次報告テンプレでまとめて。",
+      "normalizedIntent": "障害一次報告",
+      "status": "running",
+      "currentStage": "evidence",
+      "tasks": [
+        {
+          "assignedAgentId": "fukuro",
+          "status": "completed",
+          "goal": "障害時系列のファクト収集",
+          "constraints": ["ログ由来のみ", "推測禁止"],
+          "doneDefinition": ["時系列3点以上", "影響範囲を記述"]
+        },
+        {
+          "assignedAgentId": "shiori",
+          "status": "running",
+          "goal": "根拠強度と不足データを整理",
+          "constraints": ["confidenceScore必須"],
+          "doneDefinition": ["高/中/低の根拠分類", "不足項目を列挙"]
+        },
+        {
+          "assignedAgentId": "tsumugi",
+          "status": "queued",
+          "goal": "一次報告テンプレへ整形",
+          "constraints": ["推測は別節へ分離"],
+          "doneDefinition": ["概要/影響/時系列/暫定対策を記載"]
+        },
+        {
+          "assignedAgentId": "kusabi",
+          "status": "queued",
+          "goal": "推測混入のレビュー",
+          "constraints": ["否定だけで終わらない"],
+          "doneDefinition": ["混入箇所を指摘", "修正案を提示"]
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "incident_timeline",
+          "title": "障害タイムライン v1",
+          "content": "09:12検知 / 09:18ロールバック開始 / 09:24正常化確認 / 09:31暫定対策。",
+          "metadata": { "version": 1, "owner": "fukuro" },
+          "createdByAgentId": "fukuro"
+        },
+        {
+          "type": "incident_report_draft",
+          "title": "一次報告ドラフト v0",
+          "content": "影響範囲と暫定対策まで記載済み。根本原因は検証中として保留。",
+          "metadata": { "version": 0, "owner": "tsumugi" },
+          "createdByAgentId": "tsumugi",
+          "isFinal": true
+        }
+      ],
+      "messages": [
+        {
+          "agentId": "fukuro",
+          "visibleText": "502発生区間と復旧時刻をログで確認。原因候補は未確定。",
+          "internalEnvelope": {
+            "intent": "collect_incident_facts",
+            "goal": "時系列整理",
+            "doneDefinition": ["時系列", "影響範囲"],
+            "requiresHumanApproval": false
+          }
+        },
+        {
+          "agentId": "shiori",
+          "visibleText": "根拠強度は高2件・中1件。原因断定には追加ログが必要です。",
+          "internalEnvelope": {
+            "intent": "evidence_strength_check",
+            "goal": "根拠強度整理",
+            "doneDefinition": ["confidence分類", "不足情報提示"],
+            "requiresHumanApproval": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "eventType": "run.started",
+          "payload": { "stage": "research", "actor": "fukuro" }
+        },
+        {
+          "eventType": "task.running",
+          "payload": { "agentId": "shiori", "taskGoal": "根拠強度と不足データを整理" }
+        }
+      ],
+      "approvals": [],
+      "evidence": [
+        {
+          "sourceType": "incident_log",
+          "sourceRef": "mock://incident/logs/api-502-2026-03-22",
+          "quoteOrSummary": "09:12-09:26の時間帯で502が集中。",
+          "confidenceScore": 0.94
+        }
+      ]
+    }
+  ]
+}

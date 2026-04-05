@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RunStatus {
+  draft
+  running
+  waiting_approval
+  paused
+  failed
+  completed
+}
+
+enum TaskStatus {
+  queued
+  running
+  blocked
+  waiting_approval
+  failed
+  completed
+}
+
+enum AgentStatus {
+  idle
+  thinking
+  working
+  waiting
+  reviewing
+  done
+}
+
+model Run {
+  id               String      @id @default(cuid())
+  title            String
+  userPrompt       String
+  normalizedIntent String?
+  status           RunStatus   @default(draft)
+  currentStage     String      @default("intake")
+  finalArtifactId  String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  tasks            Task[]
+  artifacts        Artifact[]
+  evidence         Evidence[]
+  messages         Message[]
+  events           EventLog[]
+  approvals        Approval[]
+  toolExecutions   ToolExecution[]
+  guardrails       GuardrailViolation[]
+}
+
+model Agent {
+  id           String      @id
+  name         String
+  role         String
+  personaStyle String
+  status       AgentStatus @default(idle)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  tasks        Task[]
+  artifacts    Artifact[]
+  messages     Message[]
+}
+
+model Task {
+  id               String     @id @default(cuid())
+  runId            String
+  parentTaskId     String?
+  assignedAgentId  String
+  status           TaskStatus @default(queued)
+  goal             String
+  constraints      Json
+  doneDefinition   Json
+  inputArtifactIds Json
+  outputArtifactIds Json
+  retries          Int        @default(0)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  run              Run        @relation(fields: [runId], references: [id], onDelete: Cascade)
+  assignedAgent    Agent      @relation(fields: [assignedAgentId], references: [id])
+}
+
+model Artifact {
+  id               String   @id @default(cuid())
+  runId            String
+  type             String
+  title            String
+  content          String
+  metadata         Json
+  version          Int      @default(1)
+  createdByAgentId String?
+  createdAt        DateTime @default(now())
+
+  run              Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+  createdByAgent   Agent?   @relation(fields: [createdByAgentId], references: [id])
+}
+
+model Evidence {
+  id             String   @id @default(cuid())
+  runId          String
+  artifactId     String?
+  sourceType     String
+  sourceRef      String
+  quoteOrSummary String
+  confidenceScore Float
+  createdAt      DateTime @default(now())
+
+  run            Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id               String   @id @default(cuid())
+  runId            String
+  agentId          String
+  relatedTaskId    String?
+  relatedArtifactId String?
+  visibleText      String
+  internalEnvelope Json
+  createdAt        DateTime @default(now())
+
+  run              Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+  agent            Agent    @relation(fields: [agentId], references: [id])
+}
+
+model EventLog {
+  id         String   @id @default(cuid())
+  runId      String
+  eventType  String
+  payload    Json
+  createdAt  DateTime @default(now())
+
+  run        Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model Approval {
+  id         String   @id @default(cuid())
+  runId      String
+  stage      String
+  status     String
+  comment    String?
+  decidedBy  String
+  createdAt  DateTime @default(now())
+
+  run        Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model ToolExecution {
+  id         String   @id @default(cuid())
+  runId      String
+  taskId     String
+  toolName   String
+  input      Json
+  output     Json
+  status     String
+  createdAt  DateTime @default(now())
+
+  run        Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model GuardrailViolation {
+  id         String   @id @default(cuid())
+  runId      String
+  taskId     String?
+  severity   String
+  ruleName   String
+  detail     String
+  createdAt  DateTime @default(now())
+
+  run        Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+}

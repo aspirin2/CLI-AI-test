@@ -1,5 +1,6 @@
 # dependencies
 /node_modules
+/apps/**/node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
@@ -10,9 +11,12 @@
 # next.js
 /.next/
 /out/
+/apps/frontend/.next/
 
 # production
 /build
+/apps/**/dist
+/test-results
 
 # misc
 .DS_Store
