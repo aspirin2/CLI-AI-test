@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cli-ai-backend
+    runtime: node
+    region: oregon
+    plan: starter
+    rootDir: .
+    buildCommand: npm ci && npm run build -w packages/shared && npm run build -w apps/backend
+    startCommand: npm run start -w apps/backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: cli-ai-redis
+          property: connectionString
+      - key: DEFAULT_EXECUTOR_MODE
+        value: local_cli
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: redis
+    name: cli-ai-redis
+    region: oregon
+    plan: starter
+    maxmemoryPolicy: noeviction

@@ -234,6 +234,24 @@ curl -N "http://localhost:4000/api/runs/${RUN_ID}/stream"
 - Vercel は本番配備先として採用（Next.js との親和性・Preview Deploy・frontend/backend を同一プロジェクト内で運用しやすい）。一方 Supabase は本初期版では不採用とし、要件で固定された PostgreSQL + Redis + Prisma に集中して実装・検証・障害切り分け経路を単純化した。
 - cmd 完了判定前に、家老による更新済み `requirements.md` との最終要件照合（file:line 付き evidence_table 検証）を必須ゲートとして運用する。
 
+### デプロイ構成②（本番推奨）
+
+- Frontend: Vercel（Next.js App Router。`vercel.json` を参照）
+- Database: Supabase（PostgreSQL 互換。Prisma schema 変更不要。`DATABASE_URL` を Supabase の接続文字列に変更）
+- Backend + Worker + Redis: Railway または Render
+  - `railway.json` / `render.yaml` / `Procfile` を参照
+  - Redis は Railway Redis plugin または Render Redis を利用
+- 理由: backend は BullMQ Worker + Redis の常駐プロセス前提のため Vercel 単独は非適合（cmd_311 調査結果）
+
+### セットアップ手順（構成②）
+
+1. Supabase でプロジェクト作成 → `DATABASE_URL` を取得
+2. Railway または Render でプロジェクト作成 → backend サービス + Redis を設定
+3. Vercel でプロジェクト作成 → `apps/frontend` を指定、`NEXT_PUBLIC_API_BASE_URL` を backend URL に設定
+4. 各サービスの環境変数に `.env.example` の値を設定
+5. backend: `prisma migrate deploy` を実行してスキーマを反映
+6. 各サービスにデプロイして frontend-backend 疎通を確認
+
 ## Verification Commands (Executed)
 
 - `npm run build`
