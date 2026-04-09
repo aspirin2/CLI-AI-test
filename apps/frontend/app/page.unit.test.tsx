@@ -46,19 +46,19 @@ describe("HomePage", () => {
   it("creates a run from intake form and renders it in run list", async () => {
     render(<HomePage />);
 
-    fireEvent.change(screen.getAllByPlaceholderText("Run タイトル")[0], {
+    fireEvent.change(screen.getByPlaceholderText("例: 競合比較から提案骨子を作成"), {
       target: { value: "UI Happy Path Test" }
     });
 
-    fireEvent.change(screen.getAllByPlaceholderText("依頼内容（例: 競合比較から提案骨子を作成）")[0], {
+    fireEvent.change(screen.getByPlaceholderText("依頼の背景、やってほしいこと、重視したい点を入力"), {
       target: { value: "競合比較を開始し、承認待ちまで進める" }
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "新しい Run を作成" }));
+    fireEvent.click(screen.getByRole("button", { name: "実行を作成" }));
 
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /UI Happy Path Test/ })).toBeInTheDocument();
-      expect(screen.getByText("Run を作成しました。開始すると Intake に進みます。")).toBeInTheDocument();
+      expect(screen.getByText("実行を作成しました。開始すると次へ進みます。")).toBeInTheDocument();
       expect(screen.getAllByText("下書き").length).toBeGreaterThan(0);
     });
   });
@@ -100,21 +100,21 @@ describe("HomePage", () => {
 
     render(<HomePage />);
 
-    fireEvent.change(screen.getAllByPlaceholderText("Run タイトル")[0], {
+    fireEvent.change(screen.getByPlaceholderText("例: 競合比較から提案骨子を作成"), {
       target: { value: "UI Happy Path Test" }
     });
 
-    fireEvent.change(screen.getAllByPlaceholderText("依頼内容（例: 競合比較から提案骨子を作成）")[0], {
+    fireEvent.change(screen.getByPlaceholderText("依頼の背景、やってほしいこと、重視したい点を入力"), {
       target: { value: "競合比較を開始し、承認待ちまで進める" }
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "新しい Run を作成" }));
+    fireEvent.click(screen.getByRole("button", { name: "実行を作成" }));
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: "開始" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "実行を開始" })).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "開始" }));
+    fireEvent.click(screen.getByRole("button", { name: "実行を開始" }));
 
     await waitFor(() => {
       expect(startRunApi).toHaveBeenCalledWith("run_ui_happy_path");
