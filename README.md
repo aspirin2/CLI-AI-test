@@ -229,7 +229,7 @@ curl -N "http://localhost:4000/api/runs/${RUN_ID}/stream"
 - AI 本体の実行経路は API 直呼びを主経路にせず、Local CLI executor / tmux executor / file-queue executor を優先する。OpenAI / Anthropic 等の API プロバイダは差し替え可能な任意実装として扱う。
 - 無料または低コストの周辺ツール（検索、GitHub、Notion、Slack 等）は API 利用を維持し、「AI 本体はローカル実行」「周辺ツールは API」のハイブリッド境界を運用前提とする。
 - backend の orchestrator / queue / worker は executor 抽象境界を通して実行投入し、結果集約と状態反映のみを責務にする。
-- frontend は `apps/frontend` にて Human Gate 操作を API 経由で実行し、接続不能時のみローカル模擬遷移にフォールバックする。
+- frontend は `apps/frontend` にて Human Gate 操作を API 経由で実行し、本番では Next.js `/api` プロキシ経由で backend へ接続する。
 - DB マイグレーション SQL ファイルは `npm run db:migrate` 実行時に生成される運用とした。
 - Vercel は本番配備先として採用（Next.js との親和性・Preview Deploy・frontend/backend を同一プロジェクト内で運用しやすい）。一方 Supabase は本初期版では不採用とし、要件で固定された PostgreSQL + Redis + Prisma に集中して実装・検証・障害切り分け経路を単純化した。
 - cmd 完了判定前に、家老による更新済み `requirements.md` との最終要件照合（file:line 付き evidence_table 検証）を必須ゲートとして運用する。
@@ -247,10 +247,17 @@ curl -N "http://localhost:4000/api/runs/${RUN_ID}/stream"
 
 1. Supabase でプロジェクト作成 → `DATABASE_URL` を取得
 2. Railway または Render でプロジェクト作成 → backend サービス + Redis を設定
-3. Vercel でプロジェクト作成 → `apps/frontend` を指定、`NEXT_PUBLIC_API_BASE_URL` を backend URL に設定
+3. Vercel でプロジェクト作成 → `apps/frontend` を指定、`BACKEND_API_BASE_URL` に backend の `/api` URL を設定
 4. 各サービスの環境変数に `.env.example` の値を設定
 5. backend: `prisma migrate deploy` を実行してスキーマを反映
 6. 各サービスにデプロイして frontend-backend 疎通を確認
+
+### Frontend の API 接続ルール
+
+- 開発時の既定値は `http://localhost:4000/api`
+- 本番時の既定値は同一オリジン `/api`
+- Vercel 本番では `apps/frontend/app/api/[...path]/route.ts` が `BACKEND_API_BASE_URL` へプロキシする
+- `NEXT_PUBLIC_API_BASE_URL` は旧方式の直叩き用であり、通常は不要
 
 ## Verification Commands (Executed)
 

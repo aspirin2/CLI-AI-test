@@ -1,7 +1,12 @@
 import type { HumanDecisionAction, RunDebugResponse } from "@/lib/types"
 import type { BackendRun } from "@/lib/transform"
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000/api"
+const rawApiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.trim()
+const fallbackApiBase = process.env.NODE_ENV === "development" ? "http://localhost:4000/api" : "/api"
+
+export const API_BASE = (rawApiBase && rawApiBase.length > 0 ? rawApiBase : fallbackApiBase).replace(/\/$/, "")
+export const API_BASE_FROM_ENV = Boolean(rawApiBase && rawApiBase.length > 0)
+export const API_BASE_IS_LOCALHOST = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(API_BASE)
 
 type CreateRunInput = {
   title: string
@@ -17,6 +22,19 @@ export async function createRunApi(input: CreateRunInput): Promise<{ id: string;
 
   if (!response.ok) {
     throw new Error(`create run failed: ${response.status}`)
+  }
+
+  return response.json()
+}
+
+export async function startRunApi(runId: string): Promise<{ id: string; title: string; status: string; currentStage?: string }> {
+  const response = await fetch(`${API_BASE}/runs/${runId}/start`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+  })
+
+  if (!response.ok) {
+    throw new Error(`start run failed: ${response.status}`)
   }
 
   return response.json()

@@ -49,6 +49,7 @@ export type EvidenceItem = {
 
 export type RunDetail = {
   id: string
+  isLocalOnly?: boolean
   title: string
   status: RunStatus
   updatedAt: string

@@ -33,6 +33,7 @@ const castCatalog = [
 export function toRunDetail(run: BackendRun): RunDetail {
   return {
     id: run.id,
+    isLocalOnly: false,
     title: run.title,
     status: run.status,
     updatedAt: run.updatedAt ? new Date(run.updatedAt).toLocaleString("ja-JP") : "未更新",
