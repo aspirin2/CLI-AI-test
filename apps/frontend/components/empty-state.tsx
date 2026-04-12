@@ -36,17 +36,17 @@ export function EmptyState({
       <Card className="w-full max-w-3xl border-slate-300 shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
         <CardHeader className="space-y-3 pb-4">
           <CardTitle className="text-2xl font-bold text-slate-900 md:text-3xl">
-            最初の案件を作成して、AIチームと協働を始めましょう
+            最初の案件を作成して、AIチームの進行を始めましょう
           </CardTitle>
           <CardDescription className="text-sm leading-6 text-slate-600">
-            案件を作成すると、AIチームが自動で工程を進め、ここに進捗が表示されます。
+            案件を作成すると、AIチームが工程を進め、進み具合がここに表示されます。
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <label className="text-sm font-medium text-slate-700" htmlFor="new-title">
-              件名
+              案件名
             </label>
             <Input
               id="new-title"
@@ -59,7 +59,7 @@ export function EmptyState({
 
           <div className="space-y-2">
             <label className="text-sm font-medium text-slate-700" htmlFor="new-prompt">
-              依頼文
+              依頼内容
             </label>
             <Textarea
               id="new-prompt"

@@ -321,10 +321,10 @@ export default function HomePage() {
         <header className="mb-6 rounded-2xl border border-slate-200 bg-white/85 p-5 shadow-sm backdrop-blur">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
-              <p className="text-xs font-medium tracking-[0.24em] text-slate-500">マルチエージェント案件管理</p>
+              <p className="text-xs font-medium tracking-[0.24em] text-slate-500">AIチーム案件管理</p>
               <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">案件管理</h1>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                案件の作成から意思決定まで、AIチームとの協働をひとつにまとめた画面です。
+                案件の作成から意思決定まで、AIチームとの進行を一画面で管理します。
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -402,12 +402,12 @@ export default function HomePage() {
                 <Card>
                   <CardHeader>
                     <CardTitle>新規案件を作成</CardTitle>
-                    <CardDescription>件名と内容を入力して案件を作成します。</CardDescription>
+                    <CardDescription>案件名と依頼内容を入力して案件を作成します。</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="space-y-2">
                       <label className="text-sm font-medium text-slate-700" htmlFor="run-title">
-                        件名
+                        案件名
                       </label>
                       <Input
                         id="run-title"
@@ -418,7 +418,7 @@ export default function HomePage() {
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm font-medium text-slate-700" htmlFor="run-prompt">
-                        内容
+                        依頼内容
                       </label>
                       <Textarea
                         id="run-prompt"

@@ -4,7 +4,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "案件管理",
-  description: "マルチエージェント案件管理画面",
+  description: "案件の作成と進行を管理する画面",
 }
 
 export default function RootLayout({
