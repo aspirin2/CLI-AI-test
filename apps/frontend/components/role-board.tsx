@@ -63,7 +63,7 @@ export function RoleBoard({ cast }: RoleBoardProps) {
     },
   )
 
-  const groupOrder: GroupKey[] = ["in_progress", "reviewing", "waiting", "done"]
+  const groupOrder: GroupKey[] = ["in_progress", "waiting", "reviewing", "done"]
 
   return (
     <div className="grid gap-4 md:grid-cols-2">

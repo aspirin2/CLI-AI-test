@@ -133,7 +133,7 @@ export default function HomePage() {
       })
       .catch((error) => {
         setBackendDebug(null)
-        setDebugError(error instanceof Error ? "詳細を読み込めませんでした。" : "詳細の取得に失敗しました。")
+        setDebugError(error instanceof Error ? "案件情報を読み込めませんでした。" : "詳細の取得に失敗しました。")
       })
   }, [selectedRun, isPersistedRun])
 
@@ -613,10 +613,10 @@ export default function HomePage() {
                       />
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         <Button variant="default" onClick={() => applyHumanDecision("approve")}>
-                          承認する
+                          意思決定する
                         </Button>
                         <Button variant="secondary" onClick={() => applyHumanDecision("conditional")}>
-                          条件付き承認
+                          条件付き意思決定
                         </Button>
                         <Button variant="destructive" onClick={() => applyHumanDecision("reject")}>
                           差し戻し
@@ -655,7 +655,7 @@ export default function HomePage() {
                       ) : null}
 
                       <div className="rounded-lg border border-slate-200 bg-white p-3">
-                        <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500">状態情報</p>
+                        <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500">内部ログ</p>
                         <pre className="max-h-[220px] overflow-auto text-[11px] leading-relaxed text-slate-600">
                           {JSON.stringify(backendDebug?.state ?? selectedRun?.stateJson ?? {}, null, 2)}
                         </pre>
